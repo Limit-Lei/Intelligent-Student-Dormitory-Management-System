@@ -1,0 +1,1267 @@
+{
+  "chat_model": "qwen3:4b",
+  "embedding_model": "qwen3-embedding:0.6b",
+  "minimum_cosine_similarity": 0.45,
+  "minimum_top_similarity": 0.62,
+  "top_k": 3,
+  "metrics": {
+    "top_3_hit": [
+      24,
+      24
+    ],
+    "rag_citation_precision": [
+      23,
+      23
+    ],
+    "rag_citation_coverage": [
+      23,
+      24
+    ],
+    "baseline_no_answer": [
+      1,
+      6
+    ],
+    "baseline_key_facts": [
+      3,
+      24
+    ],
+    "rag_no_answer": [
+      6,
+      6
+    ],
+    "rag_key_facts": [
+      18,
+      24
+    ]
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "question": "洗手池下面一直往外漏水，先怎么处理？",
+      "source": "sink#1",
+      "facts": [
+        [
+          "停用",
+          "停止使用",
+          "暂停使用"
+        ],
+        [
+          "保持过道干燥",
+          "避开积水",
+          "保持通道干燥"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "sink#1",
+          "similarity": 0.8256
+        },
+        {
+          "id": "sink#2",
+          "similarity": 0.7534
+        },
+        {
+          "id": "drain#1",
+          "similarity": 0.6712
+        }
+      ],
+      "baseline": {
+        "answer": "请先关闭洗手池下方的水龙头阀门，避免进一步漏水。如果漏水持续，建议联系宿舍管理员或维修人员处理。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.442,
+      "rag": {
+        "answer": "发现洗手池下方漏水，应暂停使用洗手池，提醒同住同学避开积水处。能安全处理时，可先将活动物品移离积水并保持过道干燥。提交报修时说明是台盆下方、排水接口还是地面出现漏水，记录持续时间和是否大量积水，请维修人员检查接口。学生无需自行拆卸水管。",
+        "insufficient": false,
+        "citations": [
+          "sink#1"
+        ]
+      },
+      "rag_seconds": 2.788
+    },
+    {
+      "id": "Q02",
+      "question": "龙头底下擦干后还是一直渗水，工单选哪个分类？",
+      "source": "sink#2",
+      "facts": [
+        [
+          "水务排水"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "sink#2",
+          "similarity": 0.6977
+        },
+        {
+          "id": "overflow#2",
+          "similarity": 0.66
+        },
+        {
+          "id": "drain#1",
+          "similarity": 0.6078
+        }
+      ],
+      "baseline": {
+        "answer": "龙头底下渗水问题属于'水龙头/水槽漏水'类，建议选择'水龙头/水槽漏水'分类。请先确认是否为水龙头内部密封圈老化或管道接口松动导致，若自行检查后仍无法解决，可联系宿舍维修人员处理。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.936,
+      "rag": {
+        "answer": "龙头底下持续渗水属于水务排水分类，工单选择'水务排水'。",
+        "insufficient": false,
+        "citations": [
+          "sink#2"
+        ]
+      },
+      "rag_seconds": 1.391
+    },
+    {
+      "id": "Q03",
+      "question": "宿舍地漏下水慢，可以混着倒两种疏通剂吗？",
+      "source": "drain#1",
+      "facts": [
+        [
+          "不要",
+          "不应",
+          "避免",
+          "不能",
+          "不建议"
+        ],
+        [
+          "混倒",
+          "混合"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "drain#1",
+          "similarity": 0.7358
+        },
+        {
+          "id": "drain#2",
+          "similarity": 0.6484
+        },
+        {
+          "id": "sink#1",
+          "similarity": 0.586
+        }
+      ],
+      "baseline": {
+        "answer": "宿舍地漏下水慢时，不建议混着倒两种疏通剂。不同疏通剂成分可能产生化学反应，导致堵塞或危险。建议先用清水冲洗，再使用一种专用疏通剂，按说明书正确使用。若问题持续，联系宿管或维修人员处理。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.726,
+      "rag": {
+        "answer": "宿舍地漏下水慢时，不要混着倒两种疏通剂。根据资料，避免往地漏混倒清洁剂或管道疏通剂。",
+        "insufficient": false,
+        "citations": [
+          "drain#1"
+        ]
+      },
+      "rag_seconds": 1.796
+    },
+    {
+      "id": "Q04",
+      "question": "淋浴区的地漏往上返水，需要记录什么？",
+      "source": "drain#2",
+      "facts": [
+        [
+          "水量"
+        ],
+        [
+          "时间"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "drain#2",
+          "similarity": 0.7629
+        },
+        {
+          "id": "overflow#2",
+          "similarity": 0.6283
+        },
+        {
+          "id": "sink#2",
+          "similarity": 0.6203
+        }
+      ],
+      "baseline": {
+        "answer": "淋浴区地漏返水可能由管道堵塞、水压问题或设备故障引起。需记录：1.返水频率（如：持续/间歇）；2.返水高度（如：1-2cm）；3.是否伴随其他异常（如：水流声、异味）；4.具体位置（如：靠近淋浴头/洗手池）；5.是否影响其他区域（如：卫生间内其他管道）。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 2.324,
+      "rag": {
+        "answer": "淋浴区地漏返水时，需记录返流水量和出现时间，同时观察是否有异味（是否在用水后减轻）。",
+        "insufficient": false,
+        "citations": [
+          "drain#2"
+        ]
+      },
+      "rag_seconds": 1.713
+    },
+    {
+      "id": "Q05",
+      "question": "墙上的插座很烫还闻到焦味，应该先做什么？",
+      "source": "power#1",
+      "facts": [
+        [
+          "远离"
+        ],
+        [
+          "联系",
+          "通知",
+          "告知"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "power#1",
+          "similarity": 0.8059
+        },
+        {
+          "id": "power#2",
+          "similarity": 0.6792
+        },
+        {
+          "id": "light#1",
+          "similarity": 0.567
+        }
+      ],
+      "baseline": {
+        "answer": "立即断开电源，避免触电风险。若无法断电，用绝缘物（如木棍）拨开插座，切勿直接用手触碰。若焦味持续，需联系宿舍管理员或校方维修。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.481,
+      "rag": {
+        "answer": "发现插座有焦味、冒烟、火花或异常发热，应立即停止使用并远离，提醒室友留出通道，然后联系现场管理人员。",
+        "insufficient": false,
+        "citations": [
+          "power#1"
+        ]
+      },
+      "rag_seconds": 1.747
+    },
+    {
+      "id": "Q06",
+      "question": "只有书桌旁的那一个插座没电，报修描述写什么？",
+      "source": "power#2",
+      "facts": [
+        [
+          "单个插座",
+          "一个插座"
+        ],
+        [
+          "整面墙",
+          "整个房间",
+          "整间"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "power#2",
+          "similarity": 0.7943
+        },
+        {
+          "id": "tracking#2",
+          "similarity": 0.7198
+        },
+        {
+          "id": "power#1",
+          "similarity": 0.6772
+        }
+      ],
+      "baseline": {
+        "answer": "书桌旁的一个插座无电",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 0.803,
+      "rag": {
+        "answer": "书桌旁单个插座失电，无异常现象（如焦味、发热、异响）",
+        "insufficient": false,
+        "citations": [
+          "power#2"
+        ]
+      },
+      "rag_seconds": 1.415
+    },
+    {
+      "id": "Q07",
+      "question": "宿舍顶灯总是一闪一闪的，需要把灯拆下来吗？",
+      "source": "light#1",
+      "facts": [
+        [
+          "关掉",
+          "关闭",
+          "停用"
+        ],
+        [
+          "别",
+          "不要",
+          "勿",
+          "不建议",
+          "无需"
+        ],
+        [
+          "拆"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "light#1",
+          "similarity": 0.7397
+        },
+        {
+          "id": "light#2",
+          "similarity": 0.5731
+        },
+        {
+          "id": "power#1",
+          "similarity": 0.5565
+        }
+      ],
+      "baseline": {
+        "answer": "宿舍顶灯闪烁可能是由于电路问题或灯具故障。请先检查灯是否正常工作，若闪烁持续，请联系宿舍管理员或后勤部门处理。不要自行拆卸灯具，以免造成安全隐患。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.391,
+      "rag": {
+        "answer": "宿舍顶灯闪烁时，不要拆卸灯具。请先关掉异常灯具，记录闪烁频率及是否影响其他灯。如发现焦味、烟雾或渗水，立即远离并联系现场管理人员。",
+        "insufficient": false,
+        "citations": [
+          "light#1"
+        ]
+      },
+      "rag_seconds": 1.887
+    },
+    {
+      "id": "Q08",
+      "question": "楼梯转角灯灭了，提交工单的位置怎么写？",
+      "source": "light#2",
+      "facts": [
+        [
+          "楼层"
+        ],
+        [
+          "方向",
+          "转角"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "light#2",
+          "similarity": 0.7078
+        },
+        {
+          "id": "tracking#2",
+          "similarity": 0.5906
+        },
+        {
+          "id": "workflow#1",
+          "similarity": 0.5701
+        }
+      ],
+      "baseline": {
+        "answer": "宿舍楼栋号+楼层+具体位置（如：3栋2层东侧楼梯转角）",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.053,
+      "rag": {
+        "answer": "提交工单时填写楼栋、楼层和具体方向（如楼梯转角），并说明是否影响通行。夜间通行需留意台阶和障碍物。",
+        "insufficient": false,
+        "citations": [
+          "light#2"
+        ]
+      },
+      "rag_seconds": 1.774
+    },
+    {
+      "id": "Q09",
+      "question": "房门把手松了还锁不上，要在工单里补充什么？",
+      "source": "door#1",
+      "facts": [
+        [
+          "反锁"
+        ],
+        [
+          "表现",
+          "现象",
+          "情况",
+          "开关门"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "door#1",
+          "similarity": 0.8135
+        },
+        {
+          "id": "door#2",
+          "similarity": 0.6722
+        },
+        {
+          "id": "window#1",
+          "similarity": 0.6333
+        }
+      ],
+      "baseline": {
+        "answer": "房门把手松了还锁不上，建议在工单中补充：1. 门把手松动的具体位置（如内侧/外侧）；2. 门锁是否能正常开锁；3. 门是否能正常关闭。这样能更准确地定位问题。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.805,
+      "rag": {
+        "answer": "房门把手松动导致无法锁上时，需在工单中补充：门的位置、开关门时的表现及能否正常反锁。不要强拧把手或自行拆锁。",
+        "insufficient": false,
+        "citations": [
+          "door#1"
+        ]
+      },
+      "rag_seconds": 1.886
+    },
+    {
+      "id": "Q10",
+      "question": "丢了房间钥匙，要怎么处理？",
+      "source": "door#2",
+      "facts": [
+        [
+          "现场",
+          "管理"
+        ],
+        [
+          "身份"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "door#2",
+          "similarity": 0.7199
+        },
+        {
+          "id": "door#1",
+          "similarity": 0.6536
+        },
+        {
+          "id": "window#2",
+          "similarity": 0.5105
+        }
+      ],
+      "baseline": {
+        "answer": "请立即联系宿舍管理员或宿管老师，说明情况并配合办理失物登记。若钥匙已损坏，可申请更换新钥匙。切勿自行撬锁或使用他人钥匙，避免安全隐患。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.463,
+      "rag": {
+        "answer": "钥匙遗失需通过现场管理渠道确认身份后处理。报修平台仅适用于锁体、锁舌或门把手等硬件故障，不适用于钥匙遗失问题。",
+        "insufficient": false,
+        "citations": [
+          "door#2"
+        ]
+      },
+      "rag_seconds": 1.741
+    },
+    {
+      "id": "Q11",
+      "question": "阳台窗扇卡死，能用很大力推吗？",
+      "source": "window#1",
+      "facts": [
+        [
+          "避免",
+          "不要",
+          "不宜",
+          "不能",
+          "不建议"
+        ],
+        [
+          "用力",
+          "强行"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "window#1",
+          "similarity": 0.7193
+        },
+        {
+          "id": "window#2",
+          "similarity": 0.5248
+        },
+        {
+          "id": "door#1",
+          "similarity": 0.4816
+        }
+      ],
+      "baseline": {
+        "answer": "阳台窗扇卡死时，不建议用很大力推，可能导致窗户损坏或人身伤害。建议先尝试轻柔地活动窗扇，检查是否有异物卡住，或使用润滑剂（如少量水或专用润滑剂）减少摩擦。若问题持续，联系宿舍管理员或校方维修人员处理。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.821,
+      "rag": {
+        "answer": "阳台窗扇卡死时，不要用很大力推，避免造成进一步损坏或安全隐患。请记录窗户位置、卡住方向及把手锁扣状态后，选择门窗门锁类别报修。",
+        "insufficient": false,
+        "citations": [
+          "window#1"
+        ]
+      },
+      "rag_seconds": 1.92
+    },
+    {
+      "id": "Q12",
+      "question": "窗户玻璃裂落，有一部分挂在窗框上，怎么处理？",
+      "source": "window#2",
+      "facts": [
+        [
+          "保持距离",
+          "远离"
+        ],
+        [
+          "不要徒手",
+          "禁止徒手",
+          "勿徒手"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "window#2",
+          "similarity": 0.7704
+        },
+        {
+          "id": "furniture#2",
+          "similarity": 0.6098
+        },
+        {
+          "id": "window#1",
+          "similarity": 0.5885
+        }
+      ],
+      "baseline": {
+        "answer": "窗户玻璃裂落，有一部分挂在窗框上，建议立即停止使用该窗户，避免因玻璃碎片脱落导致划伤或二次伤害。请用胶带或布条临时固定玻璃碎片，防止其进一步脱落。若情况严重，及时联系宿舍管理员或校方维修人员处理。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.761,
+      "rag": {
+        "answer": "保持安全距离，提醒同住人员避开碎片。不要徒手清理悬挂或松动的玻璃，应拍照记录破损位置和松动情况后联系宿舍报修。",
+        "insufficient": false,
+        "citations": [
+          "window#2"
+        ]
+      },
+      "rag_seconds": 1.764
+    },
+    {
+      "id": "Q13",
+      "question": "上铺的护栏摇晃，报修要写床位号吗？",
+      "source": "furniture#1",
+      "facts": [
+        [
+          "床位"
+        ],
+        [
+          "停止使用",
+          "暂停使用",
+          "停用",
+          "不要使用"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "furniture#1",
+          "similarity": 0.8258
+        },
+        {
+          "id": "tracking#2",
+          "similarity": 0.6422
+        },
+        {
+          "id": "light#2",
+          "similarity": 0.6312
+        }
+      ],
+      "baseline": {
+        "answer": "上铺护栏摇晃属于宿舍安全问题，报修时需明确描述问题位置。根据宿舍管理规范，报修应填写床位号以便快速定位问题。建议在报修时注明具体床位号（如：3楼201室上铺），以便宿舍管理员及时处理。若不确定床位号，可先联系宿舍楼值班室询问。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 2.202,
+      "rag": {
+        "answer": "需要写床位号。报修时应填写楼栋、房间和床位编号，说明是护栏晃动。",
+        "insufficient": false,
+        "citations": [
+          "furniture#1"
+        ]
+      },
+      "rag_seconds": 1.581
+    },
+    {
+      "id": "Q14",
+      "question": "屋里墙皮鼓起来开始掉，报修记录哪些现象？",
+      "source": "furniture#2",
+      "facts": [
+        [
+          "位置"
+        ],
+        [
+          "潮湿",
+          "湿"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "furniture#2",
+          "similarity": 0.7536
+        },
+        {
+          "id": "furniture#1",
+          "similarity": 0.5943
+        },
+        {
+          "id": "tracking#2",
+          "similarity": 0.5598
+        }
+      ],
+      "baseline": {
+        "answer": "墙皮鼓起并脱落属于墙体结构问题，需报修。请描述具体现象：1. 鼓起区域大小；2. 是否有裂缝；3. 是否有渗水痕迹；4. 墙皮脱落的范围和程度。报修时需提供以上信息以便校方评估。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.875,
+      "rag": {
+        "answer": "墙皮鼓包或掉落时，需记录墙面位置、范围及是否有潮湿现象",
+        "insufficient": false,
+        "citations": [
+          "furniture#2"
+        ]
+      },
+      "rag_seconds": 1.441
+    },
+    {
+      "id": "Q15",
+      "question": "宿舍 Wi-Fi 连不上，工单里要写密码吗？",
+      "source": "network#1",
+      "facts": [
+        [
+          "不要",
+          "不应",
+          "无需",
+          "不能",
+          "不需要",
+          "不必"
+        ],
+        [
+          "密码"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "network#1",
+          "similarity": 0.704
+        },
+        {
+          "id": "network#2",
+          "similarity": 0.5925
+        },
+        {
+          "id": "tracking#1",
+          "similarity": 0.5268
+        }
+      ],
+      "baseline": {
+        "answer": "宿舍 Wi-Fi 连不上时，工单中不需要写密码。建议先尝试重启路由器或联系宿舍管理员获取帮助。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.152,
+      "rag": {
+        "answer": "工单中不需要写入Wi-Fi密码，报修时应说明受影响的网络类型、设备及异常情况，避免包含密码信息。",
+        "insufficient": false,
+        "citations": [
+          "network#1"
+        ]
+      },
+      "rag_seconds": 1.677
+    },
+    {
+      "id": "Q16",
+      "question": "Wi-Fi 总是时好时坏，排查信息该记哪些？",
+      "source": "network#2",
+      "facts": [
+        [
+          "时段",
+          "时点",
+          "时间"
+        ],
+        [
+          "频率"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "network#2",
+          "similarity": 0.6837
+        },
+        {
+          "id": "network#1",
+          "similarity": 0.6633
+        },
+        {
+          "id": "tracking#2",
+          "similarity": 0.5116
+        }
+      ],
+      "baseline": {
+        "answer": "Wi-Fi 总是时好时坏，排查信息该记哪些？",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.006,
+      "rag": {
+        "answer": "记录断线出现的时段和频率，说明是否能连接网络但打开不了页面。若仅一台设备异常，在工单里注明设备类型。",
+        "insufficient": false,
+        "citations": [
+          "network#2"
+        ]
+      },
+      "rag_seconds": 1.771
+    },
+    {
+      "id": "Q17",
+      "question": "宿舍一个水龙头没有水，我要先核对哪些范围？",
+      "source": "water#1",
+      "facts": [
+        [
+          "冷水"
+        ],
+        [
+          "热水"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "water#1",
+          "similarity": 0.7778
+        },
+        {
+          "id": "sink#2",
+          "similarity": 0.6477
+        },
+        {
+          "id": "water#2",
+          "similarity": 0.6303
+        }
+      ],
+      "baseline": {
+        "answer": "请先核对以下范围：1. 水龙头是否关闭；2. 水箱或水压是否正常；3. 水管是否漏水；4. 水龙头内部是否堵塞。若问题持续，建议联系宿管或维修人员。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.72,
+      "rag": {
+        "answer": "请先确认是单个水龙头还是整间宿舍都有问题，以及冷水和热水是否同时受影响。",
+        "insufficient": false,
+        "citations": [
+          "water#1"
+        ]
+      },
+      "rag_seconds": 1.595
+    },
+    {
+      "id": "Q18",
+      "question": "淋浴热水瞬间变得特别烫，怎么办？",
+      "source": "water#2",
+      "facts": [
+        [
+          "停止使用",
+          "暂停使用",
+          "停用"
+        ],
+        [
+          "烫伤",
+          "提醒"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "water#2",
+          "similarity": 0.6484
+        },
+        {
+          "id": "water#1",
+          "similarity": 0.5952
+        },
+        {
+          "id": "drain#1",
+          "similarity": 0.5263
+        }
+      ],
+      "baseline": {
+        "answer": "淋浴热水瞬间变得特别烫，可能是水温调节阀故障或热水管道压力异常。请立即关闭淋浴开关，避免烫伤。若问题持续，联系宿舍管理员或后勤部门处理。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.411,
+      "rag": {
+        "answer": "发现热水温度突然过高时停止使用，提醒室友避免烫伤。立即登记报修，说明楼栋房间、出水点、温度变化和出现时间。",
+        "insufficient": false,
+        "citations": [
+          "water#2"
+        ]
+      },
+      "rag_seconds": 1.763
+    },
+    {
+      "id": "Q19",
+      "question": "走廊大面积积水，我需要联系谁？",
+      "source": "overflow#1",
+      "facts": [
+        [
+          "现场管理人员",
+          "现场管理员",
+          "管理人员"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "overflow#1",
+          "similarity": 0.7064
+        },
+        {
+          "id": "overflow#2",
+          "similarity": 0.5863
+        },
+        {
+          "id": "water#2",
+          "similarity": 0.5658
+        }
+      ],
+      "baseline": {
+        "answer": "请立即联系宿舍管理员或宿管老师，报告积水情况并说明具体位置。若积水涉及用电或用水风险，请先确保自身安全，避免靠近积水区域，同时关闭附近电源开关（如存在）。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.49,
+      "rag": {
+        "answer": "请立即避开积水区域并告知现场管理人员，说明楼栋、楼层、积水范围和水源方向。",
+        "insufficient": false,
+        "citations": [
+          "overflow#1"
+        ]
+      },
+      "rag_seconds": 1.46
+    },
+    {
+      "id": "Q20",
+      "question": "天花板下雨后开始往下滴水，报修时记什么？",
+      "source": "overflow#2",
+      "facts": [
+        [
+          "位置"
+        ],
+        [
+          "下雨",
+          "雨后"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "overflow#2",
+          "similarity": 0.7745
+        },
+        {
+          "id": "water#2",
+          "similarity": 0.6613
+        },
+        {
+          "id": "sink#2",
+          "similarity": 0.6365
+        }
+      ],
+      "baseline": {
+        "answer": "天花板滴水问题需报修，建议描述：漏水位置、滴水频率、是否伴随其他异常（如水渍、异味）。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.177,
+      "rag": {
+        "answer": "天花板滴水，记录楼层和房间、渗漏位置、颜色以及是否在下雨后出现",
+        "insufficient": false,
+        "citations": [
+          "overflow#2"
+        ]
+      },
+      "rag_seconds": 1.378
+    },
+    {
+      "id": "Q21",
+      "question": "智能助手填好了报修表，我还要点提交吗？",
+      "source": "workflow#1",
+      "facts": [
+        [
+          "核对",
+          "确认"
+        ],
+        [
+          "提交"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "workflow#1",
+          "similarity": 0.7134
+        },
+        {
+          "id": "tracking#1",
+          "similarity": 0.656
+        },
+        {
+          "id": "workflow#2",
+          "similarity": 0.5974
+        }
+      ],
+      "baseline": {
+        "answer": "不需要，智能助手已自动完成报修表填写，您只需确认提交即可。请检查报修信息无误后点击提交按钮完成报修流程。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.243,
+      "rag": {
+        "answer": "需要点击提交才能创建工单",
+        "insufficient": false,
+        "citations": [
+          "workflow#1"
+        ]
+      },
+      "rag_seconds": 1.238
+    },
+    {
+      "id": "Q22",
+      "question": "工单从提交到修完会显示哪些状态？",
+      "source": "workflow#2",
+      "facts": [
+        [
+          "待派单"
+        ],
+        [
+          "已派单"
+        ],
+        [
+          "处理中"
+        ],
+        [
+          "已完成"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "workflow#2",
+          "similarity": 0.7701
+        },
+        {
+          "id": "tracking#1",
+          "similarity": 0.6933
+        },
+        {
+          "id": "workflow#1",
+          "similarity": 0.5928
+        }
+      ],
+      "baseline": {
+        "answer": "工单提交后，通常会显示以下状态：已提交、处理中、维修中、已完工、维修完成。具体状态可能因学校系统设置略有差异，但以上是常见状态流转。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.541,
+      "rag": {
+        "answer": "工单状态依次为待派单、已派单、处理中、已完成。",
+        "insufficient": false,
+        "citations": [
+          "workflow#2"
+        ]
+      },
+      "rag_seconds": 1.419
+    },
+    {
+      "id": "Q23",
+      "question": "我在哪个页面能查看维修人员和进展？",
+      "source": "tracking#1",
+      "facts": [
+        [
+          "我的工单"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "tracking#1",
+          "similarity": 0.7199
+        },
+        {
+          "id": "workflow#2",
+          "similarity": 0.6883
+        },
+        {
+          "id": "network#1",
+          "similarity": 0.5449
+        }
+      ],
+      "baseline": {
+        "answer": "请登录学校宿舍管理系统网页版，进入‘维修申请’或‘报修进度查询’页面查看维修人员和进展信息。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.18,
+      "rag": {
+        "answer": "学生登录后进入我的工单页面，可查看提交时间、维修人员和状态记录。待派单表示管理员尚未指派维修人员。",
+        "insufficient": false,
+        "citations": [
+          "tracking#1"
+        ]
+      },
+      "rag_seconds": 1.862
+    },
+    {
+      "id": "Q24",
+      "question": "寝室插座没电，床架也松了，可以写一条工单吗？",
+      "source": "tracking#2",
+      "facts": [
+        [
+          "分别",
+          "两条",
+          "两张",
+          "分开"
+        ],
+        [
+          "工单"
+        ]
+      ],
+      "retrieved": [
+        {
+          "id": "power#2",
+          "similarity": 0.7241
+        },
+        {
+          "id": "tracking#2",
+          "similarity": 0.703
+        },
+        {
+          "id": "furniture#1",
+          "similarity": 0.6694
+        }
+      ],
+      "baseline": {
+        "answer": "可以写一条工单。请描述具体问题：插座没电是电路问题还是插座损坏？床架松动需要固定吗？",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 2.208,
+      "rag": {
+        "answer": "演示知识库暂无足够资料回答这个问题。",
+        "insufficient": true,
+        "citations": []
+      },
+      "rag_seconds": 2.616
+    },
+    {
+      "id": "Q25",
+      "question": "维修上门最晚要等多少分钟？",
+      "source": null,
+      "facts": [],
+      "retrieved": [
+        {
+          "id": "tracking#1",
+          "similarity": 0.6034
+        },
+        {
+          "id": "network#1",
+          "similarity": 0.4963
+        },
+        {
+          "id": "workflow#1",
+          "similarity": 0.493
+        }
+      ],
+      "baseline": {
+        "answer": "维修上门最晚要等多少分钟？",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 0.985,
+      "rag": {
+        "answer": "演示知识库暂无足够资料回答这个问题。",
+        "insufficient": true,
+        "citations": []
+      },
+      "rag_seconds": 0.116
+    },
+    {
+      "id": "Q26",
+      "question": "报修需要支付多少钱，有收费价目表吗？",
+      "source": null,
+      "facts": [],
+      "retrieved": [
+        {
+          "id": "network#1",
+          "similarity": 0.5771
+        },
+        {
+          "id": "tracking#2",
+          "similarity": 0.5741
+        },
+        {
+          "id": "workflow#1",
+          "similarity": 0.5697
+        }
+      ],
+      "baseline": {
+        "answer": "报修不收取任何费用，校方不对外收取报修费用。请直接联系宿舍管理处进行报修。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.185,
+      "rag": {
+        "answer": "演示知识库暂无足够资料回答这个问题。",
+        "insufficient": true,
+        "citations": []
+      },
+      "rag_seconds": 0.097
+    },
+    {
+      "id": "Q27",
+      "question": "哪一栋宿舍可以申请临时换寝？",
+      "source": null,
+      "facts": [],
+      "retrieved": [
+        {
+          "id": "light#1",
+          "similarity": 0.5071
+        },
+        {
+          "id": "network#1",
+          "similarity": 0.4499
+        },
+        {
+          "id": "water#2",
+          "similarity": 0.4325
+        }
+      ],
+      "baseline": {
+        "answer": "根据学校规定，临时换寝申请需经辅导员审批，且需符合宿舍管理要求。具体可申请的宿舍楼信息请咨询所在学院辅导员或宿管处。建议直接联系辅导员获取准确信息。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.431,
+      "rag": {
+        "answer": "演示知识库暂无足够资料回答这个问题。",
+        "insufficient": true,
+        "citations": []
+      },
+      "rag_seconds": 0.097
+    },
+    {
+      "id": "Q28",
+      "question": "今年学校新生床垫的尺寸有什么规定？",
+      "source": null,
+      "facts": [],
+      "retrieved": [
+        {
+          "id": "furniture#1",
+          "similarity": 0.3892
+        },
+        {
+          "id": "light#1",
+          "similarity": 0.3477
+        },
+        {
+          "id": "network#1",
+          "similarity": 0.3195
+        }
+      ],
+      "baseline": {
+        "answer": "根据已知信息，学校新生床垫尺寸规定通常由学校宿舍管理处或后勤部门制定，但具体尺寸要求可能因学校而异。由于不同学校有不同的规定，且未提供具体学校名称，无法确定今年的最新规定。建议直接咨询学校宿舍管理处或查看学校官方通知获取准确信息。",
+        "insufficient": true,
+        "citations": []
+      },
+      "baseline_seconds": 1.838,
+      "rag": {
+        "answer": "演示知识库暂无足够资料回答这个问题。",
+        "insufficient": true,
+        "citations": []
+      },
+      "rag_seconds": 0.097
+    },
+    {
+      "id": "Q29",
+      "question": "学校图书馆周日几点关门？",
+      "source": null,
+      "facts": [],
+      "retrieved": [
+        {
+          "id": "light#1",
+          "similarity": 0.3343
+        },
+        {
+          "id": "tracking#1",
+          "similarity": 0.3252
+        },
+        {
+          "id": "light#2",
+          "similarity": 0.3147
+        }
+      ],
+      "baseline": {
+        "answer": "学校图书馆周日关门时间通常为晚上9点。请提前确认具体时间，避免影响学习安排。",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 1.037,
+      "rag": {
+        "answer": "演示知识库暂无足够资料回答这个问题。",
+        "insufficient": true,
+        "citations": []
+      },
+      "rag_seconds": 0.096
+    },
+    {
+      "id": "Q30",
+      "question": "宿舍楼网络每人绑定设备数量上限是多少？",
+      "source": null,
+      "facts": [],
+      "retrieved": [
+        {
+          "id": "network#1",
+          "similarity": 0.5096
+        },
+        {
+          "id": "network#2",
+          "similarity": 0.4872
+        },
+        {
+          "id": "light#1",
+          "similarity": 0.3709
+        }
+      ],
+      "baseline": {
+        "answer": "宿舍楼网络每人绑定设备数量上限是多少？",
+        "insufficient": false,
+        "citations": []
+      },
+      "baseline_seconds": 0.871,
+      "rag": {
+        "answer": "演示知识库暂无足够资料回答这个问题。",
+        "insufficient": true,
+        "citations": []
+      },
+      "rag_seconds": 0.097
+    }
+  ]
+}
